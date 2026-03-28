@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>DishView— Admin</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+
+<!-- SIDE MENU -->
+<nav id="sideMenu" class="side-menu">
+    <div class="side-top">
+        <div class="side-brand">🍽️ <span class="brand-text">DishView Admin</span></div>
+        <button id="sideClose" class="side-close">✕</button>
+    </div>
+
+    <ul class="side-list">
+        <li><a href="/admin.html" class="active">Dashboard</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#dishes">Dishes</a></li>
+        <li><a href="#orders">Orders</a></li>
+        <li><a href="#settings">Settings</a></li>
+    </ul>
+
+    <div class="side-footer">
+        <button id="btnAddDemoSmall" class="ghost">Add Demo Restaurant</button>
+        <div class="muted small">Signed in as <strong>Admin</strong></div>
+    </div>
+</nav>
+
+<button id="sideToggle" class="side-toggle">☰</button>
+
+<!-- TOPBAR -->
+<header class="topbar admin-top">
+    <div class="top-left">
+        <div class="brand">🍽️ DishView — Admin</div>
+        <div class="muted small">Manage restaurants, dishes & orders</div>
+    </div>
+
+    <div class="top-actions">
+        <input id="adminSearch" placeholder="Search restaurants or dishes..." />
+        <button id="btnReloadRests" class="primary">Reload</button>
+        <button id="themeToggle" title="Toggle theme">🌙</button>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="admin-main">
+    <section class="admin-grid">
+
+        <!-- LEFT COLUMN: Controls -->
+        <div class="panel panel-left">
+            <div class="panel-card">
+                <h4>Manage Restaurants</h4>
+                <select id="restaurantId" class="full"></select>
+                <div class="row gap">
+                    <button id="btnReloadRestsSmall" class="ghost">Reload</button>
+                    <button id="btnAddDemo" class="primary">Add Demo</button>
+                </div>
+                <p class="muted">Click a restaurant to view or manage dishes.</p>
+            </div>
+
+            <div class="panel-card">
+                <h4>Add / Upload Dish</h4>
+                <form id="dishForm" enctype="multipart/form-data" class="stack">
+                    <input type="text" id="dishName" placeholder="Dish Name" required />
+                    <textarea id="dishDescription" placeholder="Short description" rows="2"></textarea>
+                    <input type="number" id="dishPrice" placeholder="Price (₹)" step="0.01" required />
+                    <label class="file-label">Dish Image <input id="dishImage" type="file" accept="image/*" /></label>
+                    <label class="file-label">Dish Reel <input id="dishReel" type="file" accept="video/*" /></label>
+                    <div class="row">
+                        <button type="submit" class="primary full">Add Dish</button>
+                    </div>
+                    <div id="adminMessage" class="muted small"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Dishes & Orders -->
+        <div class="panel panel-right">
+            <div id="dishesSection" class="panel-card">
+                <div class="panel-head">
+                    <h4>Dishes</h4>
+                    <div class="muted small" id="dishesCount">—</div>
+                </div>
+                <div id="dishesContainer" class="dishes-grid">
+                    <div class="muted small">Select a restaurant to view dishes</div>
+                </div>
+            </div>
+
+            <div id="ordersSection" class="panel-card" style="margin-top:14px">
+                <div class="panel-head">
+                    <h4>Orders</h4>
+                    <div>
+                        <button onclick="loadOrders()" class="ghost">Refresh</button>
+                    </div>
+                </div>
+
+                <div id="ordersList" class="orders-list">
+                    <div class="muted small">Loading orders…</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script>
+    // small side menu toggle handlers (works with existing app.js functions too)
+    document.addEventListener('DOMContentLoaded', () => {
+      const body = document.body;
+      const sideToggle = document.getElementById('sideToggle');
+      const sideClose = document.getElementById('sideClose');
+      const sideSmall = document.getElementById('btnAddDemoSmall');
+      sideToggle?.addEventListener('click', () => body.classList.toggle('side-open'));
+      sideClose?.addEventListener('click', () => body.classList.remove('side-open'));
+      sideSmall?.addEventListener('click', async () => document.getElementById('btnAddDemo')?.click());
+
+      // wire admin search to simple client-side filter
+      const adminSearch = document.getElementById('adminSearch');
+      if (adminSearch) adminSearch.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('#dishesContainer .dish-row').forEach(row => {
+          const text = row.innerText.toLowerCase();
+          row.style.display = text.includes(q) ? '' : 'none';
+        });
+      });
+    });
+</script>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Foodie — Menu & Checkout</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body>
+<!-- SIDE MENU: paste near top of body in admin.html and user.html -->
+<nav id="sideMenu" class="side-menu">
+    <div class="side-brand">🍽 DishView</div>
+    <ul>
+        <li><a href="/user.html">Home</a></li>
+        <li><a href="/user.html">Restaurants</a></li>
+        <li><a href="/admin.html">Admin</a></li>
+        <li><a href="/admin.html#orders">Orders</a></li>
+        <li><a href="#" onclick="toggleTheme()">Toggle Theme</a></li>
+    </ul>
+    <button id="sideToggle" class="side-toggle" onclick="document.body.classList.toggle('side-open')">☰</button>
+</nav>
+
+<header class="topbar">
+    <div class="brand">🍽️ Dishview</div>
+
+    <div class="top-controls">
+        <select id="restaurantSelect" aria-label="Choose restaurant"></select>
+
+        <input id="searchInput" placeholder="Search dishes, e.g. Paneer" />
+
+        <button id="themeToggle" title="Toggle theme">🌙</button>
+
+        <div class="cart" id="cartToggle">
+            <span id="cartCount">0</span>
+            <button onclick="openCart()">🛒 Cart</button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO / CAROUSEL -->
+<section id="hero" class="hero">
+    <div id="heroInner" class="hero-inner">Loading featured…</div>
+    <button class="hero-prev" onclick="heroPrev()">‹</button>
+    <button class="hero-next" onclick="heroNext()">›</button>
+</section>
+<section id="restaurantGrid" class="restaurant-grid-wrapper">
+    <h3>Restaurants</h3>
+    <div id="restaurantList" class="restaurant-grid">Loading restaurants…</div>
+</section>
+
+
+<main class="page">
+    <aside class="filters">
+        <h3>Categories</h3>
+        <div id="categoryList"></div>
+        <div style="margin-top:12px">
+            <button onclick="loadDishes()">Refresh menu</button>
+        </div>
+    </aside>
+
+    <section class="menu">
+        <h2 id="menuTitle">Popular Dishes</h2>
+        <div id="dishList" class="menu-grid">Loading…</div>
+    </section>
+
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+        <h3>Your Order</h3>
+        <div id="cartItems"></div>
+        <div class="cart-footer">
+            <div id="cartTotal">Total: ₹0</div>
+            <input type="text" id="customerName" placeholder="Your name" />
+            <input type="text" id="customerPhone" placeholder="Phone number" />
+            <div style="display:flex;gap:8px">
+                <button onclick="startCheckout()" class="primary">Checkout</button>
+                <button onclick="closeCart()" style="background:#ddd">Continue shopping</button>
+            </div>
+            <div id="orderMessage" class="muted"></div>
+        </div>
+        <button class="close-cart" onclick="closeCart()">✕</button>
+    </aside>
+</main>
+
+<!-- Product / Dish Modal -->
+<div id="dishModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+<!-- inside modal body -->
+<div id="ratingsContainer">
+    <h4>Ratings</h4>
+    <div id="ratingsList">Loading…</div>
+
+    <div style="margin-top:10px">
+        <label>Give rating</label>
+        <select id="ratingStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+        <input id="ratingAuthor" placeholder="Your name (optional)"/>
+        <textarea id="ratingComment" placeholder="Comment (optional)"></textarea>
+        <button onclick="submitRating(${d.id}, 'dish')">Submit</button>
+    </div>
+</div>
+
+<!-- Fake Payment Modal -->
+<div id="paymentModal" class="modal" aria-hidden="true">
+    <div class="modal-content small">
+        <button class="modal-close" onclick="closePayment()">✕</button>
+        <h3>Payment</h3>
+        <div id="paymentSummary"></div>
+        <div style="margin-top:12px">
+            <input id="cardName" placeholder="Cardholder name" />
+            <input id="cardNumber" placeholder="Card number (fake)" />
+            <input id="cardExpiry" placeholder="MM/YY" />
+            <input id="cardCvv" placeholder="CVV" />
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="primary" onclick="simulatePayment()">Pay ₹<span id="payAmount">0</span></button>
+            <button onclick="closePayment()" style="background:#ddd">Cancel</button>
+        </div>
+        <div id="paymentMessage" class="muted"></div>
+    </div>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

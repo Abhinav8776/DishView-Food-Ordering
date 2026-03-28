@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Foodie — Login</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <style>
+        /* centered login card tuned for your dark theme */
+        .login-wrap{min-height:78vh;display:flex;align-items:center;justify-content:center;padding:18px}
+        .login-card{width:380px;background:var(--card);border:1px solid var(--border);padding:24px;border-radius:12px;box-shadow:var(--shadow)}
+        .login-card h2{margin:0 0 12px 0;font-size:1.3rem}
+        .login-card label{display:block;margin-top:10px;font-size:0.9rem;color:var(--muted)}
+        .login-card input{width:100%;margin-top:6px}
+        .login-actions{display:flex;gap:8px;margin-top:16px;align-items:center}
+        .small-link{font-size:0.9rem;color:var(--muted);cursor:pointer}
+        .error{color:#ff6b6b;margin-top:10px;display:none}
+        .or-row{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--muted);font-size:0.9rem}
+        .or-row .line{flex:1;height:1px;background:var(--border)}
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">🍽️ Foodie</div>
+    <div></div>
+</header>
+
+<div class="login-wrap">
+    <div class="login-card" role="main" aria-labelledby="signinTitle">
+        <h2 id="signinTitle">Sign in to Foodie</h2>
+
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="username or email" autocomplete="username" />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="password" autocomplete="current-password" />
+
+        <div class="login-actions">
+            <button id="btnLogin" class="primary">Login</button>
+            <button id="btnRegister" class="ghost">Register (demo)</button>
+            <div style="flex:1"></div>
+            <a id="adminLink" href="/admin.html" class="small-link">Admin page</a>
+        </div>
+
+        <div class="or-row">
+            <div class="line"></div>
+            <div>or</div>
+            <div class="line"></div>
+        </div>
+
+        <div style="margin-top:12px;font-size:0.9rem;color:var(--muted)">
+            For quick testing, create users using the H2 console or the register button.
+        </div>
+
+        <div id="loginError" class="error" role="alert"></div>
+    </div>
+</div>
+
+<script src="/assets/login.js"></script>
+</body>
+</html>

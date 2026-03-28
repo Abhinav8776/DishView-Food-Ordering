@@ -1,0 +1,216 @@
+/* ============================
+   THEME VARIABLES
+   ============================ */
+:root {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --accent: #ff9f1c;
+  --accent-2: #ffb347;
+  --text: #ffffff;
+  --muted: #bdbdbd;
+  --border: #2a2a2a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+:root[data-theme="light"]{
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #ff6f00;
+  --accent-2: #ff8c2b;
+  --text: #111827;
+  --muted: #5b6b7a;
+  --border: #e6e9ef;
+  --shadow: 0 8px 24px rgba(17,24,39,0.06);
+}
+
+/* ============================
+   GLOBAL
+   ============================ */
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;font-family:inherit;}
+img,video{max-width:100%;display:block}
+
+/* ============================
+   TOPBAR
+   ============================ */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;position:sticky;top:0;z-index:60;background:linear-gradient(180deg,var(--card),rgba(0,0,0,0.02));border-bottom:1px solid var(--border)}
+.brand{font-weight:800;font-size:1.12rem}
+.top-controls{display:flex;align-items:center;gap:10px}
+
+/* inputs & selects */
+input,select,textarea{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);outline:none}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
+/* small buttons */
+button.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px}
+button.primary{background:var(--accent);color:#000;border:0;padding:8px 10px;border-radius:8px}
+button.small{padding:6px 8px;border-radius:6px}
+
+/* ============================
+   HERO (USER)
+   ============================ */
+.hero{position:relative;max-width:1200px;margin:18px auto;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-inner{display:flex;width:100%;height:260px;position:relative}
+.hero-slide{min-width:100%;height:260px;position:absolute;left:0;top:0;opacity:0;transform:scale(.98);transition:all .6s ease;display:flex;align-items:center;gap:18px;padding:16px}
+.hero-slide.active{opacity:1;transform:scale(1);z-index:2}
+.hero-slide img{width:40%;height:220px;object-fit:cover;border-radius:12px}
+.hero-caption{padding:12px;width:60%}
+.hero-caption h2{margin:0 0 8px 0;font-size:1.4rem}
+.hero-cta button{margin-right:8px}
+.hero-prev,.hero-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.35);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
+.hero-prev{left:12px}.hero-next{right:12px}
+
+/* ============================
+   LAYOUT
+   ============================ */
+/* default layout: content not pushed (menu hidden by default).
+   .side-visible on body will push content for admin pages */
+.page{display:grid;grid-template-columns:240px 1fr;gap:18px;max-width:1200px;margin:20px auto;padding:0 12px 60px;transition:margin-left .22s ease}
+.filters{background:var(--card);padding:14px;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+
+/* CARD / DISH */
+.dish-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow);transition:transform .22s ease,box-shadow .22s ease,opacity .22s;opacity:0;transform:translateY(6px)}
+.dish-card.pop-in{opacity:1;transform:translateY(0)}
+.dish-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.16)}
+.card-media img,.card-media video{width:100%;height:150px;object-fit:cover;display:block}
+.card-body{padding:12px}
+.card-body h3{margin:0 0 6px 0}
+.card-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{color:var(--accent);font-weight:700}
+
+/* SKELETONS */
+.skeleton{animation:skeleton-pulse 1.2s infinite;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.03),rgba(255,255,255,0.02))}
+.skeleton-rect{height:150px;background:linear-gradient(90deg,rgba(0,0,0,0.05),rgba(0,0,0,0.08))}
+.skeleton-line{height:12px;background:linear-gradient(90deg,rgba(0,0,0,0.04),rgba(0,0,0,0.06));margin:8px 0;border-radius:6px}
+.skeleton-line.short{width:40%}.skeleton-line.tiny{width:70px;height:10px}
+@keyframes skeleton-pulse{0%{opacity:1}50%{opacity:.55}100%{opacity:1}}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:200}
+.modal .modal-content{background:var(--card);padding:18px;border-radius:12px;width:720px;max-width:95%;border:1px solid var(--border);box-shadow:var(--shadow)}
+.modal .modal-close{position:absolute;right:12px;top:8px;background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+
+/* ============================
+   ADMIN LAYOUT & SIDE MENU
+   ============================ */
+
+/* base side menu: HIDDEN by default (so user pages are not blocked) */
+.side-menu{
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  width:220px;
+  padding:18px 14px;
+  background:linear-gradient(180deg,var(--card),rgba(0,0,0,0.02));
+  border-right:1px solid var(--border);
+  box-shadow:2px 0 16px rgba(0,0,0,.12);
+  z-index:400;
+  transform:translateX(-260px);    /* HIDE by default */
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+
+/* when explicitly visible on desktop/admin pages */
+body.side-visible .side-menu{
+  transform:translateX(0) !important;
+  box-shadow:2px 0 24px rgba(0,0,0,0.45);
+}
+
+/* mobile overlay open state (small screens) */
+body.side-open .side-menu{
+  transform:translateX(0) !important;
+}
+
+/* Partials inside side */
+.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.side-brand{font-weight:800;font-size:1.05rem;display:flex;gap:8px;align-items:center}
+.side-close{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+
+/* list — ensure bullets removed and spacing tight */
+nav.side-menu ul, .side-list { list-style:none !important; padding-left:6px; margin:10px 0 6px; display:flex; flex-direction:column; gap:6px; }
+.side-list li{list-style:none;margin:6px 0;padding-left:0;}
+.side-list a{color:var(--text);padding:8px 10px;border-radius:8px;display:block;text-decoration:none;font-weight:600}
+.side-list a.active,.side-list a:hover{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02)}
+
+/* footer */
+.side-footer{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+
+/* hamburger toggle always visible and above other elements */
+.side-toggle{position:fixed;left:12px;top:12px;background:var(--accent);border:none;color:#000;padding:8px 10px;border-radius:8px;z-index:9999;box-shadow:var(--shadow)}
+
+/* header & layout — DO NOT push content by default (menu hidden)
+   body.side-visible will add margin to push */
+.admin-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;
+  margin-left:0; /* default no push */
+  border-bottom:1px solid var(--border);
+  background:transparent;position:sticky;top:0;z-index:200;
+}
+.top-left .brand{font-weight:800}
+.top-actions{display:flex;gap:10px;align-items:center}
+.top-actions input{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+
+/* main area */
+.admin-main{margin-top:12px;padding:18px;margin-left:0;transition:margin-left .22s ease}
+.admin-grid{display:grid;grid-template-columns:320px 1fr;gap:18px;max-width:1200px;margin:0 auto}
+
+/* when menu should push content (admin pages) */
+body.side-visible .admin-top,
+body.side-visible .admin-main,
+body.side-visible .page{
+  margin-left:220px !important;
+}
+
+/* panels/cards */
+.panel{display:flex;flex-direction:column;gap:12px}
+.panel-card{background:var(--card);border:1px solid var(--border);padding:14px;border-radius:12px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* left controls */
+.full{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text)}
+.row{display:flex;gap:8px}
+.gap{margin-top:10px}
+.stack{display:flex;flex-direction:column;gap:8px}
+
+/* dishes grid in admin */
+.dishes-grid{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding-right:6px}
+.dish-row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px;border:1px solid transparent;transition:all .16s ease}
+.dish-row:hover{transform:translateY(-4px);border-color:var(--border);background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(0,0,0,0.02))}
+.dish-row img{width:80px;height:60px;object-fit:cover;border-radius:8px}
+
+/* reel video size inside modal */
+.modal video {
+    width: 320px !important;
+    max-width: 90%;
+    height: auto;
+    max-height: 240px;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* orders list */
+.orders-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
+.order-card{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:8px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(0,0,0,0.02))}
+.order-card .meta{color:var(--muted);font-size:0.95rem}
+
+/* small utilities */
+.muted{color:var(--muted)}
+.small{font-size:0.9rem}
+.hidden{display:none}
+
+/* responsive: on small screens use overlay menu */
+@media (max-width:900px){
+  .side-menu{transform:translateX(-260px);position:fixed;z-index:600}
+  body.side-open .side-menu{transform:translateX(0)}
+  .admin-top{margin-left:0;padding-left:12px;padding-right:12px}
+  .admin-main{margin-left:0;padding:12px}
+  .admin-grid{grid-template-columns:1fr}
+  .side-toggle{display:block;left:12px;top:12px}
+}
+
+/* small cosmetic helpers */
+.side-menu { -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
